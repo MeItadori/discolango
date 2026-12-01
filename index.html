@@ -89,7 +89,7 @@ footer{text-align:center;padding:25px 15px 32px;color:#d9b8a7;font:11px Arial,sa
 .history h3{font-size:30px;font-weight:400;margin:0 0 6px;color:#fff1d5;text-align:center}
 .history .hint{font:13px/1.5 Arial,sans-serif;color:#f0d6c8;margin:0 0 22px;text-align:center}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -208,7 +208,7 @@ const AVATARS = [
  {id:"duende",big:"calangoinduende.png",name:"Calango Duende",src:"duende.png"}
 ];
 const SUPABASE_URL="https://twcvrluttxjyhxrxjsmy.supabase.co",SUPABASE_KEY="sb_publishable_2q98wtonStXhZ_3huzN6Og__6WUmvGE";
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:window.localStorage}});
 const $=id=>document.getElementById(id),MB=1024*1024;
 let newAvatar="",editingId=null,editingLetterId=null,current=null,profiles={},posts=[],sent=[],signed={};
 const emailOf=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[ \u00A0]+/g,".").replace(/[^a-z.]/g,c=>"_"+c.codePointAt(0).toString(16))+"@2n-natal.app";
@@ -236,10 +236,49 @@ async function setAvatar(id){if(!current)return;let {error}=await sb.from("profi
 function go(page){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="usuario")openProfile();if(page==="mural")refreshPosts();if(page==="enviar")renderSend();if(page==="inbox")renderInbox();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 function showLogin(){document.getElementById("loginName").value="";document.getElementById("loginPassword").value="";go("login")}
-async function login(){let name=$("loginName").value.trim(),pass=$("loginPassword").value;if(!name||!pass){toast("Preencha usuário e senha.");return}let {error}=await sb.auth.signInWithPassword({email:emailOf(name),password:pass});if(error){toast("Usuário ou senha incorretos.");return}await loadMe();await loadProfiles();if(!current){toast("Conta sem perfil. Fale com os administradores.");return}saveSession();toast("Boas-vindas, "+current.user+"!");go(isAdmin(current)?"inbox":"usuario")}
+async function login(){
+  let name=$("loginName").value.trim(),pass=$("loginPassword").value;
+  if(!name||!pass){toast("Preencha usuário e senha.");return}
+  let {error}=await sb.auth.signInWithPassword({email:emailOf(name),password:pass});
+  if(error){
+    console.error("login:",error);
+    toast(/invalid login/i.test(error.message)?"Usuário ou senha incorretos.":"Erro: "+error.message);
+    return;
+  }
+  await loadMe();await loadProfiles();
+  if(!current){toast("Conta sem perfil. Fale com os administradores.");return}
+  saveSession();toast("Boas-vindas, "+current.user+"!");
+  go(isAdmin(current)?"inbox":"usuario");
+}
 function startLetter(){go("enviar")}
 function renderSend(){document.getElementById("letterAccountGate").classList.toggle("hidden",!!current);document.getElementById("letterForm").classList.toggle("hidden",!current);document.getElementById("letterLoginPrompt").classList.add("hidden");if(current)document.getElementById("letterAs").textContent="Enviando como "+current.user;else drawNewPicker()}
-async function createAccount(){let name=$("newName").value.trim().replace(/\s+/g," "),pass=$("newPassword").value;if(!/^[\p{L}]+(?: [\p{L}]+)*$/u.test(name)){toast("Use somente letras e espaços no nome.");return}if(name.length<2){toast("O nome precisa ter pelo menos 2 letras.");return}if(pass.length<6){toast("A senha precisa ter pelo menos 6 caracteres.");return}let {data,error}=await sb.auth.signUp({email:emailOf(name),password:pass,options:{data:{username:name,avatar:newAvatar}}});if(error){toast(/registered|already|Database/i.test(error.message)?"Esse nome já está em uso. Escolha outro.":error.message);return}if(!data.session){toast("Conta criada, mas o login automático está desligado: desative 'Confirm email' no Supabase.");return}await loadMe();await loadProfiles();newAvatar="";$("newName").value="";$("newPassword").value="";saveSession();toast("Conta criada! Agora escreva sua carta.");renderSend()}
+async function createAccount(){
+  let name=$("newName").value.trim().replace(/\s+/g," "),pass=$("newPassword").value;
+  if(!/^[\p{L}]+(?: [\p{L}]+)*$/u.test(name)){toast("Use somente letras e espaços no nome.");return}
+  if(name.length<2){toast("O nome precisa ter pelo menos 2 letras.");return}
+  if(pass.length<6){toast("A senha precisa ter pelo menos 6 caracteres.");return}
+  let {data,error}=await sb.auth.signUp({
+    email:emailOf(name),password:pass,
+    options:{data:{username:name,avatar:newAvatar}}
+  });
+  if(error){
+    console.error("signUp:",error);
+    toast(/registered|already/i.test(error.message)?"Esse nome já está em uso. Escolha outro.":"Erro: "+error.message);
+    return;
+  }
+  if(!data.session){
+    let r=await sb.auth.signInWithPassword({email:emailOf(name),password:pass});
+    if(r.error){
+      console.error("login pós-cadastro:",r.error);
+      toast("Conta criada, mas não consegui entrar: "+r.error.message);
+      return;
+    }
+  }
+  await loadMe();await loadProfiles();
+  if(!current){toast("Conta criada, mas o perfil não foi encontrado.");return}
+  newAvatar="";$("newName").value="";$("newPassword").value="";
+  saveSession();toast("Conta criada! Agora escreva sua carta.");renderSend();
+}
 async function sendPrivateLetter(){if(!current){renderSend();return}let recipients=[...$("recipients").selectedOptions].map(o=>o.value),body=$("letterText").value.trim(),file=$("letterFile").files[0];if(!recipients.length){toast("Escolha pelo menos um destinatário.");return}if(!body&&!file){toast("Escreva uma mensagem ou anexe uma imagem.");return}if(file&&!file.type.startsWith("image/")){toast("Anexe somente imagem ou GIF.");return}if(tooBig(file,5))return;let path=null;if(file){path=await upload("letters",file);if(!path)return}let {error}=await sb.from("letters").insert(recipients.map(to=>({sender_id:current.id,recipient:to,body,image_path:path})));if(error){toast("Não consegui enviar: "+error.message);return}$("letterText").value="";$("letterFile").value="";$("recipients").selectedIndex=-1;toast("Sua carta foi enviada! ♡");go("usuario")}
 function openCommunityForm(){if(!current){toast("Entre ou crie uma conta para publicar no mural.");showLogin();return}document.getElementById("communityForm").classList.remove("hidden")}
 function closeCommunityForm(){document.getElementById("communityForm").classList.add("hidden");document.getElementById("communityText").value="";document.getElementById("communityFile").value=""}
