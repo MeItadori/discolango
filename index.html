@@ -85,7 +85,6 @@ select[multiple]{min-height:135px}
 footer{text-align:center;padding:25px 15px 32px;color:#d9b8a7;font:11px Arial,sans-serif;letter-spacing:1px;border-top:1px solid #ffffff18}
 .toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%);background:#fff4dc;color:#54101a;padding:13px 20px;border-radius:7px;box-shadow:var(--shadow);font:13px Arial,sans-serif;max-width:90%;text-align:center}
 @media(max-width:760px){.site{width:calc(100% - 16px);margin:8px auto;border-radius:18px}header{height:auto;min-height:76px;padding:18px 5%;align-items:flex-start;flex-direction:column}nav{justify-content:flex-start;gap:13px}nav button{font-size:10px}.hero{grid-template-columns:1fr;min-height:unset;padding:65px 0 85px;gap:5px}.hero-copy{text-align:center}.hero-copy p{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-art{height:300px;grid-row:1}.hero-copy{grid-row:2}h1{font-size:clamp(58px,16vw,95px);letter-spacing:-3px}.hero-note{bottom:28px}.people{grid-template-columns:repeat(2,1fr);gap:22px}.page{padding-top:42px}main{padding-left:5%;padding-right:5%}}
-
 .av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;background:#8c1724;color:#ffedcf;font:700 14px Arial,sans-serif;border:2px solid var(--gold);flex:none;vertical-align:middle}
 .av img,.letter .av img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;margin:0;border-radius:0}
 .av.sm{width:30px;height:30px;font-size:12px;border-width:1px}
@@ -115,7 +114,6 @@ footer{text-align:center;padding:25px 15px 32px;color:#d9b8a7;font:11px Arial,sa
 .history h3{font-size:30px;font-weight:400;margin:0 0 6px;color:#fff1d5;text-align:center}
 .history .letter h3{font-size:22px;color:var(--ink);text-align:left;margin:10px 0}
 .history .hint{font:13px/1.5 Arial,sans-serif;color:#f0d6c8;margin:0 0 22px;text-align:center}
-
 .searchwrap{max-width:680px;margin:0 auto 26px}
 .searchtop{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .searchfield{flex:1;display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:999px;padding:0 8px 0 18px;box-shadow:var(--shadow);overflow:hidden;max-width:100%;transition:.25s}
@@ -235,7 +233,7 @@ mark.hl{background:#f6d77a;color:inherit;border-radius:2px;padding:0 1px}
 <div id="toast" class="toast hidden" role="status"></div>
       <script>
 const SND={vol:.5,muted:false,
- bgm:new Audio("jingle.m4a"),plin:new Audio("plin.m4a"),started:false,
+ bgm:new Audio("Jingle.m4a"),plin:new Audio("plin.m4a"),started:false,
  load(){try{let v=localStorage.getItem("sndVol"),m=localStorage.getItem("sndMuted");if(v!==null&&!isNaN(+v))this.vol=Math.min(1,Math.max(0,+v));this.muted=m==="1"}catch(e){}},
  save(){try{localStorage.setItem("sndVol",this.vol);localStorage.setItem("sndMuted",this.muted?"1":"0")}catch(e){}},
  apply(){let v=this.muted?0:this.vol;this.bgm.volume=v;this.plin.volume=v},
