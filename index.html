@@ -14,7 +14,7 @@
 <meta name="description" content="editar">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2N ✦ Natal Netflix">
-<meta property="og:description" content="O natal chegou, e com ele a oportunidade de espalhar carinho! Escreva uma carta para a comunidade ou deixe uma mensagem especial para os administradores e influencers!">
+<meta property="og:description" content="O natal chegou, e com ele a oportunidade de espalhar carinho! Escreva uma carta para a comunidade ou deixe uma mensagem especial para os administradores!">
 <meta property="og:site_name" content="Discolango">
 <meta property="og:image" content="https://discolango.com.br/sino.png">
 <meta property="og:url" content="https://discolango.com.br/">
@@ -23,7 +23,7 @@
 <!-- Twitter/X -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="2N ✦ Natal Netflix">
-<meta name="twitter:description" content="O natal chegou, e com ele a oportunidade de espalhar carinho! Escreva uma carta para a comunidade ou deixe uma mensagem especial para os administradores e influencers!">
+<meta name="twitter:description" content="O natal chegou, e com ele a oportunidade de espalhar carinho! Escreva uma carta para a comunidade ou deixe uma mensagem especial para os administradores!">
 <meta name="twitter:image" content="https://discolango.com.br/sino.png">
 <style>
 :root{--wine:#650b16;--red:#a91625;--red2:#d52b36;--cream:#fff4d9;--gold:#e8c77b;--ink:#35151a;--muted:#876d69;--paper:#fffaf0;--shadow:0 18px 55px #2b050b30}
@@ -146,7 +146,6 @@ mark.hl{background:#f6d77a;color:inherit;border-radius:2px;padding:0 1px}
     <button data-page="mural">Mural</button>
     <button data-page="homenagem">Homenagem</button>
     <button data-page="enviar">Enviar carta</button>
-    <button data-page="influencers">Cartas influencers</button>
     <button data-page="usuario">Usuário</button>
   </nav>
   <div class="nav-user" id="navUser">Boas festas ✧</div>
@@ -208,21 +207,6 @@ mark.hl{background:#f6d77a;color:inherit;border-radius:2px;padding:0 1px}
     <div class="form-actions"><button class="btn" onclick="sendPrivateLetter()">Enviar carta ✉</button></div>
   </div>
   <div id="letterLoginPrompt" class="panel hidden"><h3>Entre para continuar</h3><p class="hint">Você precisa estar conectado para enviar uma carta.</p><button class="btn" onclick="showLogin()">Fazer login</button></div>
-</section>
-<section id="influencers" class="page hidden">
-  <div class="page-head"><div class="eyebrow">Um recadinho para quem faz a comunidade</div><h2>Cartas influencers</h2><p>Escolha qual influencer vai receber sua mensagem.</p></div>
-  <div id="infLetterForm" class="panel hidden">
-    <h3>Escreva sua carta</h3><p class="hint" id="infLetterAs">Enviando como —</p>
-    <label for="infRecipients">Destinatário(s) — você pode escolher mais de um</label>
-    <select id="infRecipients" multiple>
-      <option>Kou</option><option>Vezito</option><option>Aoi</option><option>Isa</option><option>Desatencioso</option>
-    </select>
-    <div class="notice">A carta será entregue somente aos influencers selecionados.</div>
-    <label for="infLetterText">Sua carta</label><textarea id="infLetterText" maxlength="5000" placeholder="Querido(a)..."></textarea>
-    <label for="infLetterFile">Anexar imagem ou GIF (opcional, até 5 MB)</label><input id="infLetterFile" type="file" accept="image/*">
-    <div class="form-actions"><button class="btn" onclick="sendPrivateLetter('inf')">Enviar carta ✉</button></div>
-  </div>
-  <div id="infLoginPrompt" class="panel hidden"><h3>Entre para continuar</h3><p class="hint">Você precisa estar conectado para enviar uma carta. Se ainda não tem conta, crie uma ao enviar sua primeira carta.</p><div class="form-actions"><button class="btn" onclick="showLogin()">Fazer login</button><button class="btn secondary" style="color:#6b1721;border-color:#a77" onclick="startLetter()">Criar conta</button></div></div>
 </section>
 <section id="usuario" class="page hidden">
   <div class="page-head"><div class="eyebrow">Seu cantinho</div><h2>Usuário</h2><p>Veja qual conta está conectada.</p></div>
@@ -331,13 +315,13 @@ function newId(){return Date.now()+"_"+Math.random().toString(36).slice(2)}
 function saveSession(){updateHeader();renderCommunity()}
 function isAdmin(u){return !!(u&&u.admin)}
 function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.add("hidden"),3200)}
-function updateHeader(){let b1=$("homeBtn1"),b2=$("homeBtn2");if(b1&&b2){if(current){b1.textContent="Enviar carta";b1.onclick=()=>go("enviar");b2.textContent="Cartas influencers";b2.onclick=()=>go("influencers")}else{b1.textContent="Fazer login";b1.onclick=showLogin;b2.textContent="Enviar carta";b2.onclick=startLetter}}let n=document.getElementById("navUser");n.innerHTML="";if(!current){n.onclick=null;n.style.cursor="";n.textContent="Boas festas ✧";return}n.style.cursor="pointer";n.title="Ver meu perfil";n.onclick=()=>go("usuario");let t=document.createElement("span");t.textContent=current.user;n.append(avatarEl(current.user),t)}
+function updateHeader(){let b1=$("homeBtn1"),b2=$("homeBtn2");if(b1&&b2){if(current){b1.textContent="Enviar carta";b1.onclick=()=>go("enviar");b2.textContent="Usuário";b2.onclick=()=>go("usuario")}else{b1.textContent="Fazer login";b1.onclick=showLogin;b2.textContent="Enviar carta";b2.onclick=startLetter}}let n=document.getElementById("navUser");n.innerHTML="";if(!current){n.onclick=null;n.style.cursor="";n.textContent="Boas festas ✧";return}n.style.cursor="pointer";n.title="Ver meu perfil";n.onclick=()=>go("usuario");let t=document.createElement("span");t.textContent=current.user;n.append(avatarEl(current.user),t)}
 function getAvatarId(n){return profiles[String(n||"").toLowerCase()]||""}
 function avatarEl(name,size){let d=document.createElement("span");d.className="av"+(size?" "+size:"");let a=AVATARS.find(x=>x.id===getAvatarId(name)),initial=String(name||"?").trim().charAt(0).toUpperCase();if(a){let img=document.createElement("img");img.src=a.src;img.alt=a.name;img.onerror=()=>{img.remove();d.textContent=initial};d.append(img)}else d.textContent=initial;return d}
   function renderAvatarPicker(root,selected,onPick){root.innerHTML="";AVATARS.forEach(a=>{let b=document.createElement("button");b.type="button";b.className="pick"+(a.id===selected?" sel":"");let av=document.createElement("span");av.className="av";let img=document.createElement("img");img.src=a.src;img.alt=a.name;img.onerror=()=>{img.remove();av.textContent=a.name.split(" ").pop().charAt(0)};av.append(img);b.append(av,document.createTextNode(a.name));b.onclick=()=>onPick(a.id);root.append(b)})}
 function drawNewPicker(){renderAvatarPicker(document.getElementById("newAvPicker"),newAvatar,id=>{newAvatar=id;drawNewPicker()})}
 async function setAvatar(id){if(!current)return;let {error}=await sb.from("profiles").update({avatar:id}).eq("id",current.id);if(error){toast("Não consegui salvar o ícone.");return}profiles[current.user.toLowerCase()]=id;updateHeader();renderProfile();renderCommunity();toast("Ícone atualizado!")}
-function go(page){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="usuario")openProfile();if(page==="mural")refreshPosts();if(page==="enviar")renderSend();if(page==="influencers")renderInf();if(page==="inbox")renderInbox();window.scrollTo({top:0,behavior:"smooth"})}
+function go(page){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="usuario")openProfile();if(page==="mural")refreshPosts();if(page==="enviar")renderSend();if(page==="inbox")renderInbox();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 function showLogin(){document.getElementById("loginName").value="";document.getElementById("loginPassword").value="";go("login")}
 async function login(){
@@ -356,7 +340,6 @@ async function login(){
 }
 function startLetter(){go("enviar")}
 function renderSend(){document.getElementById("letterAccountGate").classList.toggle("hidden",!!current);document.getElementById("letterForm").classList.toggle("hidden",!current);document.getElementById("letterLoginPrompt").classList.add("hidden");if(current)document.getElementById("letterAs").textContent="Enviando como "+current.user;else drawNewPicker()}
-function renderInf(){$("infLetterForm").classList.toggle("hidden",!current);$("infLoginPrompt").classList.toggle("hidden",!!current);if(current)$("infLetterAs").textContent="Enviando como "+current.user}
 async function createAccount(){
   let name=$("newName").value.trim().replace(/\s+/g," "),pass=$("newPassword").value;
   if(!/^[\p{L}]+(?: [\p{L}]+)*$/u.test(name)){toast("Use somente letras e espaços no nome.");return}
@@ -384,7 +367,7 @@ async function createAccount(){
   newAvatar="";$("newName").value="";$("newPassword").value="";
   saveSession();toast("Conta criada! Agora escreva sua carta.");renderSend();
 }
-async function sendPrivateLetter(pf){pf=pf||"";let ID=n=>pf?pf+n:n.charAt(0).toLowerCase()+n.slice(1);if(!current){pf?renderInf():renderSend();return}let recipients=[...$(ID("Recipients")).selectedOptions].map(o=>o.value),body=$(ID("LetterText")).value.trim(),file=$(ID("LetterFile")).files[0];if(!recipients.length){toast("Escolha pelo menos um destinatário.");return}if(!body&&!file){toast("Escreva uma mensagem ou anexe uma imagem.");return}if(file&&!file.type.startsWith("image/")){toast("Anexe somente imagem ou GIF.");return}if(tooBig(file,5))return;let path=null;if(file){path=await upload("letters",file);if(!path)return}let {error}=await sb.from("letters").insert(recipients.map(to=>({sender_id:current.id,recipient:to,body,image_path:path})));if(error){toast("Não consegui enviar: "+error.message);return}$(ID("LetterText")).value="";$(ID("LetterFile")).value="";$(ID("Recipients")).selectedIndex=-1;SND.ping();toast("✉ Carta enviada com sucesso! ♡");go("usuario")}
+async function sendPrivateLetter(){if(!current){renderSend();return}let recipients=[...$("recipients").selectedOptions].map(o=>o.value),body=$("letterText").value.trim(),file=$("letterFile").files[0];if(!recipients.length){toast("Escolha pelo menos um destinatário.");return}if(!body&&!file){toast("Escreva uma mensagem ou anexe uma imagem.");return}if(file&&!file.type.startsWith("image/")){toast("Anexe somente imagem ou GIF.");return}if(tooBig(file,5))return;let path=null;if(file){path=await upload("letters",file);if(!path)return}let {error}=await sb.from("letters").insert(recipients.map(to=>({sender_id:current.id,recipient:to,body,image_path:path})));if(error){toast("Não consegui enviar: "+error.message);return}$("letterText").value="";$("letterFile").value="";$("recipients").selectedIndex=-1;SND.ping();toast("✉ Carta enviada com sucesso! ♡");go("usuario")}
 function openCommunityForm(){if(!current){toast("Entre ou crie uma conta para publicar no mural.");showLogin();return}document.getElementById("communityForm").classList.remove("hidden")}
 function closeCommunityForm(){document.getElementById("communityForm").classList.add("hidden");document.getElementById("communityText").value="";document.getElementById("communityFile").value=""}
 function attachmentEl(f){if(!f||!f.data)return null;let t=f.type||"",el;if(t.startsWith("image/")){el=document.createElement("img");el.src=f.data;el.alt=f.name||"Anexo"}else if(t.startsWith("video/")){el=document.createElement("video");el.src=f.data;el.controls=true}else if(t.startsWith("audio/")){el=document.createElement("audio");el.src=f.data;el.controls=true}else{el=document.createElement("a");el.className="filelink";el.href=f.data;el.download=f.name||"arquivo";el.textContent="📎 "+(f.name||"Baixar arquivo")}return el}
